@@ -24,6 +24,10 @@ export async function PATCH(request: Request, { params }: Ctx) {
   if (body.image_url === null) patch.image_url = null;
   else if (typeof body.image_url === "string" && /^https?:\/\//i.test(body.image_url)) patch.image_url = body.image_url.trim();
   if (typeof body.collection_id === "number") patch.collection_id = body.collection_id;
+  if (typeof body.starred === "boolean") patch.starred = body.starred ? 1 : 0;
+  else if (body.starred === 0 || body.starred === 1) patch.starred = body.starred;
+  if (body.note === null) patch.note = null;
+  else if (typeof body.note === "string") patch.note = body.note.slice(0, 2000);
 
   return NextResponse.json({ item: updateItem(id, patch) });
 }

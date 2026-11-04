@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { VT323, Playfair_Display } from "next/font/google";
+import { AppShell } from "@/components/AppShell";
 import "./globals.css";
 
 const pixel = VT323({
@@ -15,14 +16,16 @@ const serif = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "Window Shop",
+  title: "wsshlist",
   description: "Paste a link. Dress the window. Your whole wishlist in one place.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${pixel.variable} ${serif.variable} h-full`}>
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <AppShell>{children}</AppShell>
+      </body>
     </html>
   );
 }

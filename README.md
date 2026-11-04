@@ -1,4 +1,4 @@
-# Window Shop
+# wsshlist
 
 Paste a product link, get a dressed display window: photo, name, store, price, running total. Styled like a department-store holiday window inside a 1999 AOL browser.
 
@@ -10,24 +10,28 @@ npx playwright install chromium   # one-time, for stores that block plain fetche
 npm run dev
 ```
 
-Open http://localhost:3000, paste a link into the Address bar, done.
+Open http://localhost:3000.
+
+## Toolbar pages
+
+| Tab | What it does |
+|---|---|
+| **Window** | Paste product links into your wishlist display |
+| **Stores** | Save store homepages and click to open them |
+| **Notes** | Sizes, coupons, reminders |
+| **Budget** | Set a spending cap; totals by store |
+| **Stars** | Shortlist — star items from the Window |
+| **Surprise** | Random pick when you can't decide |
+| **Export** | Copy list, download CSV, or print |
+| **Help** | How to use wsshlist |
 
 ## How links get read
 
-1. **Store API shortcut** – Shopify stores (Princess Polly, Oh Polly, Edikted, White Fox, …) expose `/products/<handle>.js`; Target has Redsky. No HTML needed.
+1. **Store API shortcut** – Shopify stores (Princess Polly, Oh Polly, Edikted, …) expose `/products/<handle>.js`; Target has Redsky.
 2. **Plain fetch** – JSON-LD `Product`, Open Graph tags, embedded JSON.
-3. **Headless browser** – your installed Google Chrome (or Playwright's Chromium) renders the page for stores behind bot walls (Amazon, Hollister, Target pricing).
-4. **Blocked** – some stores (Urban Outfitters, Walmart) use CAPTCHA walls that can't be passed automatically. The link is still saved with a name taken from the URL, and the Properties dialog opens so you can paste a photo URL and price by hand.
+3. **Headless browser** – installed Google Chrome (or Playwright Chromium) for bot-walled stores.
+4. **Blocked** – Urban Outfitters / Walmart CAPTCHA walls: the link still saves; fill photo + price in Edit.
 
-### Picking the right photo
+Hover a card → **↻ photo** cycles candidates, **☆** stars it, **✎ edit** for manual fixes.
 
-Stores often put a video or lifestyle shot in the first gallery slot. `src/lib/scrape/images.ts` ranks every image found, skips video posters/thumbnails/swatches, trusts `og:image` less when the page also has `og:video`, and prefers on-model/front slots (Shopify `media` types, Hollister `_model1`, URBN `_b`). Hover a card and hit **↻ photo** to cycle through the other photos it found, or **✎ edit** to paste any image URL.
-
-## Layout
-
-- `src/lib/scrape/` – fetch, Playwright, generic extractor, image ranking, per-store adapters in `sites/`
-- `src/lib/db.ts` – SQLite (`data/window-shop.db`, created on first run)
-- `src/app/api/` – `items`, `collections`, `img` (hotlink proxy)
-- `src/components/` – the window: curtains, tabs, paste bar, display cards, totals bar, sparkle trail
-
-Tabs are collections. Double-click a tab to rename it; the × on the active tab deletes it.
+Data lives in `data/window-shop.db` (SQLite, gitignored).

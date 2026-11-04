@@ -1,27 +1,16 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { api } from "@/lib/api";
 import type { Collection, Item } from "@/lib/db";
-import { BrowserChrome } from "./BrowserChrome";
-import { CurtainHeader } from "./CurtainHeader";
+import { AolHeader } from "./AolHeader";
 import { DisplayWindow } from "./DisplayWindow";
 import { EditItemDialog } from "./EditItemDialog";
 import { PasteBar } from "./PasteBar";
-import { SparkleTrail } from "./SparkleTrail";
 import { Tabs } from "./Tabs";
 import { TotalsBar } from "./TotalsBar";
 
 type Toast = { kind: "ok" | "warn" | "error"; text: string };
-
-async function api<T>(url: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(url, {
-    ...init,
-    headers: { "Content-Type": "application/json", ...(init?.headers ?? {}) },
-  });
-  const data = (await res.json().catch(() => ({}))) as T & { error?: string };
-  if (!res.ok) throw new Error(data.error || `Request failed (${res.status})`);
-  return data;
-}
 
 export function WindowShop() {
   const [collections, setCollections] = useState<Collection[]>([]);
@@ -31,7 +20,6 @@ export function WindowShop() {
   const [loaded, setLoaded] = useState(false);
   const [editing, setEditing] = useState<Item | null>(null);
   const [toast, setToast] = useState<Toast | null>(null);
-  const [status, setStatus] = useState("Done");
 
   useEffect(() => {
     let cancelled = false;
@@ -41,6 +29,8 @@ export function WindowShop() {
         setCollections(c.collections);
         setItems(i.items);
         setLoaded(true);
+        // Land on the first real list so paste adds somewhere intentional — not the Everything view.
+        if (c.collections[0]) setActive(c.collections[0].id);
       })
       .catch((e) => {
         if (!cancelled) setToast({ kind: "error", text: (e as Error).message });
@@ -56,7 +46,6 @@ export function WindowShop() {
     return () => clearTimeout(t);
   }, [toast]);
 
-  // If the selected tab was deleted, fall back to "Everything".
   const active: number | "all" =
     activeTab !== "all" && loaded && !collections.some((c) => c.id === activeTab) ? "all" : activeTab;
 
@@ -67,14 +56,17 @@ export function WindowShop() {
     return out;
   }, [items]);
   const activeCollection = active === "all" ? null : collections.find((c) => c.id === active) ?? null;
-  const targetCollectionId = activeCollection?.id ?? collections[0]?.id;
+  // Everything is view-only. Items only go into the list tab you're on.
+  const targetCollectionId = activeCollection?.id;
   const tabName = activeCollection?.name ?? "Everything";
-  const addTabName = activeCollection?.name ?? collections[0]?.name ?? "Wishlist";
+  const targetListName = activeCollection?.name ?? null;
 
   async function addLink(url: string) {
-    if (!targetCollectionId) return;
+    if (!targetCollectionId || !targetListName) {
+      setToast({ kind: "warn", text: "Select a list tab first — Everything is just a combined view." });
+      return;
+    }
     setBusy(true);
-    setStatus(`Opening ${url.replace(/^https?:\/\//, "").split("/")[0]}…`);
     try {
       const res = await api<{ item: Item; warning?: string; via?: string }>("/api/items", {
         method: "POST",
@@ -85,12 +77,10 @@ export function WindowShop() {
         setToast({ kind: "warn", text: res.warning });
         setEditing(res.item);
       } else {
-        setToast({ kind: "ok", text: `Added "${res.item.title.slice(0, 60)}" to ${addTabName}.` });
+        setToast({ kind: "ok", text: `Added "${res.item.title.slice(0, 60)}" to ${targetListName}.` });
       }
-      setStatus("Done");
     } catch (e) {
       setToast({ kind: "error", text: (e as Error).message });
-      setStatus("Error on page.");
     } finally {
       setBusy(false);
     }
@@ -101,7 +91,18 @@ export function WindowShop() {
     if (list.length < 2) return;
     const idx = item.image_url ? list.indexOf(item.image_url) : -1;
     const next = list[(idx + 1) % list.length];
-    const res = await api<{ item: Item }>(`/api/items/${item.id}`, { method: "PATCH", body: JSON.stringify({ image_url: next }) });
+    const res = await api<{ item: Item }>(`/api/items/${item.id}`, {
+      method: "PATCH",
+      body: JSON.stringify({ image_url: next }),
+    });
+    setItems((prev) => prev.map((i) => (i.id === item.id ? res.item : i)));
+  }
+
+  async function toggleStar(item: Item) {
+    const res = await api<{ item: Item }>(`/api/items/${item.id}`, {
+      method: "PATCH",
+      body: JSON.stringify({ starred: item.starred ? 0 : 1 }),
+    });
     setItems((prev) => prev.map((i) => (i.id === item.id ? res.item : i)));
   }
 
@@ -111,21 +112,36 @@ export function WindowShop() {
     setItems((prev) => prev.filter((i) => i.id !== item.id));
   }
 
-  async function saveEdit(patch: { title: string; price: number | null; image_url: string | null; collection_id: number }) {
+  async function saveEdit(patch: {
+    title: string;
+    price: number | null;
+    image_url: string | null;
+    collection_id: number;
+  }) {
     if (!editing) return;
-    const res = await api<{ item: Item }>(`/api/items/${editing.id}`, { method: "PATCH", body: JSON.stringify(patch) });
+    const res = await api<{ item: Item }>(`/api/items/${editing.id}`, {
+      method: "PATCH",
+      body: JSON.stringify(patch),
+    });
     setItems((prev) => prev.map((i) => (i.id === editing.id ? res.item : i)));
     setEditing(null);
   }
 
   async function createTab(name: string) {
-    const res = await api<{ collection: Collection }>("/api/collections", { method: "POST", body: JSON.stringify({ name }) });
+    const res = await api<{ collection: Collection }>("/api/collections", {
+      method: "POST",
+      body: JSON.stringify({ name }),
+    });
     setCollections((prev) => [...prev, res.collection]);
+    // Jump to the new (empty) list so adds don't land in another list by accident.
     setActive(res.collection.id);
   }
 
   async function renameTab(id: number, name: string) {
-    const res = await api<{ collection: Collection }>(`/api/collections/${id}`, { method: "PATCH", body: JSON.stringify({ name }) });
+    const res = await api<{ collection: Collection }>(`/api/collections/${id}`, {
+      method: "PATCH",
+      body: JSON.stringify({ name }),
+    });
     setCollections((prev) => prev.map((c) => (c.id === id ? res.collection : c)));
   }
 
@@ -142,38 +158,45 @@ export function WindowShop() {
 
   return (
     <>
-      <SparkleTrail />
-      <BrowserChrome status={status}>
-        <CurtainHeader />
-        <PasteBar busy={busy} onSubmit={addLink} tabName={addTabName} />
-        <Tabs
-          collections={collections}
-          active={active}
-          counts={counts}
-          onSelect={setActive}
-          onCreate={createTab}
-          onRename={renameTab}
-          onDelete={deleteTab}
-        />
+      <AolHeader />
+      <PasteBar busy={busy} onSubmit={addLink} targetListName={targetListName} />
+      <Tabs
+        collections={collections}
+        active={active}
+        counts={counts}
+        onSelect={setActive}
+        onCreate={createTab}
+        onRename={renameTab}
+        onDelete={deleteTab}
+      />
 
-        <section className="min-h-[420px] border-t-2 border-[var(--chrome-light)] bg-[linear-gradient(180deg,rgba(220,220,220,0.08),transparent_120px)] p-4 md:p-6">
-          {!loaded ? (
-            <p className="text-center text-[var(--baby-blue)]">Loading the window…</p>
-          ) : visible.length === 0 ? (
-            <EmptyWindow />
-          ) : (
-            <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:gap-6 lg:grid-cols-4 xl:grid-cols-5">
-              {visible.map((item, idx) => (
-                <DisplayWindow key={item.id} item={item} index={idx} onSwapPhoto={swapPhoto} onEdit={setEditing} onRemove={removeItem} />
-              ))}
-            </div>
-          )}
-        </section>
+      <section className="min-h-[420px] flex-1 border-t-2 border-[var(--chrome-light)] bg-[#0a2a5a] p-4 md:p-6 overflow-auto">
+        {!loaded ? (
+          <p className="text-center text-[var(--baby-blue)]">Loading the window…</p>
+        ) : visible.length === 0 ? (
+          <EmptyWindow listName={targetListName} />
+        ) : (
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:gap-6 lg:grid-cols-4 xl:grid-cols-5">
+            {visible.map((item, idx) => (
+              <DisplayWindow
+                key={item.id}
+                item={item}
+                index={idx}
+                onSwapPhoto={swapPhoto}
+                onEdit={setEditing}
+                onRemove={removeItem}
+                onToggleStar={toggleStar}
+              />
+            ))}
+          </div>
+        )}
+      </section>
 
-        <TotalsBar items={visible} tabName={tabName} />
-      </BrowserChrome>
+      <TotalsBar items={visible} tabName={tabName} />
 
-      {editing && <EditItemDialog item={editing} collections={collections} onClose={() => setEditing(null)} onSave={saveEdit} />}
+      {editing && (
+        <EditItemDialog item={editing} collections={collections} onClose={() => setEditing(null)} onSave={saveEdit} />
+      )}
 
       {toast && (
         <div
@@ -190,7 +213,7 @@ export function WindowShop() {
   );
 }
 
-function EmptyWindow() {
+function EmptyWindow({ listName }: { listName: string | null }) {
   return (
     <div className="mx-auto max-w-[560px] py-10 text-center">
       <div className="frame mx-auto w-[220px]">
@@ -198,9 +221,13 @@ function EmptyWindow() {
           <span className="font-serif italic text-[26px] text-[var(--gold-light)] opacity-80">coming soon</span>
         </div>
       </div>
-      <p className="mt-6 text-[22px] text-[var(--cream)] pixel-shadow">Nothing in this window yet.</p>
+      <p className="mt-6 text-[22px] text-[var(--cream)] pixel-shadow">
+        {listName ? `"${listName}" is empty.` : "Nothing in this window yet."}
+      </p>
       <p className="mt-2 text-[18px] text-[var(--baby-blue)]">
-        Copy a product link from any store, paste it in the address bar above, and it gets dressed automatically — photo, name, price.
+        {listName
+          ? "Paste a product link in the Address bar above and it gets dressed automatically — photo, name, price."
+          : "Pick a list tab to start adding, or open Everything to browse every list together."}
       </p>
     </div>
   );
