@@ -55,12 +55,12 @@ export function StoresPage() {
         subtitle="Save the shops you love. Click a tile to open the store — then paste product links back into Window."
       />
 
-      <form onSubmit={addStore} className="bg-[var(--win-gray)] text-black px-3 py-3 border-b border-[var(--win-dark)]">
+      <form onSubmit={addStore} className="chrome-bar px-3 py-3">
         <div className="flex flex-wrap items-end gap-2">
           <label className="grid gap-1 flex-1 min-w-[200px]">
             <span className="text-[16px]">Store link</span>
             <input
-              className="bevel-in px-2 py-1 font-[inherit] text-[18px] outline-none"
+              className="chrome-in px-2 py-1 font-[inherit] text-[18px] outline-none"
               value={url}
               onChange={(e) => setUrl(e.target.value)}
               placeholder="https://www.urbanoutfitters.com/"
@@ -70,14 +70,14 @@ export function StoresPage() {
           <label className="grid gap-1 w-[180px]">
             <span className="text-[16px]">Name (optional)</span>
             <input
-              className="bevel-in px-2 py-1 font-[inherit] text-[18px] outline-none"
+              className="chrome-in px-2 py-1 font-[inherit] text-[18px] outline-none"
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="auto from URL"
               disabled={busy}
             />
           </label>
-          <button type="submit" disabled={busy || !url.trim()} className="bevel-out px-4 py-1 text-[18px] disabled:text-[#808080]">
+          <button type="submit" disabled={busy || !url.trim()} className="chrome-btn px-4 py-1 text-[18px] disabled:opacity-50">
             {busy ? "…" : "Add store"}
           </button>
         </div>
@@ -92,7 +92,7 @@ export function StoresPage() {
         ) : (
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
             {stores.map((store) => (
-              <div key={store.id} className="bevel-out group relative flex flex-col bg-[var(--win-gray)] text-black">
+              <div key={store.id} className="chrome-panel group relative flex flex-col">
                 <a
                   href={store.url}
                   target="_blank"
@@ -118,7 +118,7 @@ export function StoresPage() {
                 </a>
                 <button
                   type="button"
-                  className="absolute right-1 top-1 bevel-out px-1 text-[14px] leading-none text-[#800] opacity-0 group-hover:opacity-100"
+                  className="chrome-btn absolute right-1 top-1 px-1 text-[14px] leading-none text-[#800] opacity-0 group-hover:opacity-100"
                   onClick={() => removeStore(store)}
                   aria-label={`Remove ${store.name}`}
                 >

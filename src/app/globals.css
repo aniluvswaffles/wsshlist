@@ -103,6 +103,46 @@ body {
   justify-content: center;
 }
 
+/* Shared chrome — Y2K maps these onto Win98 bevels; other venues override. */
+.chrome-btn,
+.chrome-panel {
+  background: var(--win-gray);
+  border-style: solid;
+  border-width: 2px;
+  border-color: var(--chrome-light) var(--win-darker) var(--win-darker) var(--chrome-light);
+  box-shadow: inset -1px -1px 0 var(--win-dark), inset 1px 1px 0 #dfdfdf;
+  color: #000;
+}
+.chrome-btn:active:not(:disabled) {
+  border-color: var(--win-darker) var(--chrome-light) var(--chrome-light) var(--win-darker);
+  box-shadow: inset 1px 1px 0 var(--win-dark);
+}
+.chrome-in {
+  background: #fff;
+  border-style: solid;
+  border-width: 2px;
+  border-color: var(--win-darker) var(--chrome-light) var(--chrome-light) var(--win-darker);
+  box-shadow: inset 1px 1px 0 var(--win-dark), inset -1px -1px 0 #dfdfdf;
+  color: #000;
+}
+.chrome-title {
+  background: linear-gradient(90deg, var(--win-blue), var(--win-blue-2));
+  color: #fff;
+}
+.chrome-bar {
+  background: var(--win-gray);
+  color: #000;
+  border-color: var(--win-dark);
+}
+.page-heading {
+  font-family: var(--serif);
+  font-style: italic;
+  color: var(--win-blue);
+}
+.scene-well {
+  background: var(--surface);
+}
+
 /* ---- Tabs ------------------------------------------------------------ */
 .tab {
   background: var(--win-gray);
@@ -415,10 +455,614 @@ html[data-display="minimal"] .price-tag::before {
   display: none;
 }
 
-html[data-theme="alternative"] body {
-  color: #e8e8e8;
+/* ---- Venue shells (chrome, type, desk) ------------------------------- */
+html[data-display="bakery"] {
+  --cream: #7a3d5a;
+  --lime: #9d3d6a;
+  --win-blue: #9d3d6a;
 }
-html[data-theme="alternative"] .bevel-out,
-html[data-theme="alternative"] .bevel-in {
-  color: #000;
+html[data-display="bakery"] body {
+  color: #7a3d5a;
+  font-family: Georgia, "Times New Roman", serif;
+  cursor: auto;
+  background-color: var(--desk);
+  background-image:
+    radial-gradient(circle at 20% 10%, rgba(255, 255, 255, 0.7), transparent 40%),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.25) 0 12px, transparent 12px 24px),
+    linear-gradient(180deg, #ffe8f2, var(--desk) 40%, var(--desk-2));
+}
+html[data-display="bakery"] .chrome-btn,
+html[data-display="bakery"] .chrome-panel {
+  background: linear-gradient(180deg, #fff, #ffe8f2);
+  border: 2px dashed #ff9ec8;
+  border-radius: 16px;
+  box-shadow: 0 4px 0 #ffc8e0;
+  color: #7a3d5a;
+}
+html[data-display="bakery"] .chrome-in {
+  background: #fff;
+  border: 2px solid #ffc8e0;
+  border-radius: 999px;
+  box-shadow: none;
+  color: #7a3d5a;
+}
+html[data-display="bakery"] .chrome-title {
+  background: linear-gradient(90deg, #ff8ec8, #ffd6e8);
+  color: #7a3d5a;
+  border-radius: 16px 16px 0 0;
+}
+html[data-display="bakery"] .chrome-bar,
+html[data-display="bakery"] .status-cell {
+  background: #fff5f8;
+  color: #7a3d5a;
+  border-color: #ffc8e0;
+}
+html[data-display="bakery"] .page-heading {
+  font-family: var(--font-script), cursive;
+  font-style: normal;
+  font-size: 42px;
+  color: var(--welcome-text);
+}
+html[data-display="bakery"] .tab {
+  background: #fff0f6;
+  border: 2px dashed #ff9ec8;
+  border-bottom: 0;
+  border-radius: 20px 20px 0 0;
+  color: #9d3d6a;
+}
+html[data-display="bakery"] .tab[data-active="true"] {
+  background: #fff;
+}
+html[data-display="bakery"] .bakery-shell {
+  background: linear-gradient(180deg, #fff8fb, #ffe4f0);
+  border-radius: 8px 8px 24px 24px;
+  box-shadow: 0 16px 40px rgba(180, 80, 120, 0.25);
+}
+html[data-display="bakery"] .bakery-awning {
+  height: 28px;
+  background: repeating-linear-gradient(90deg, #ff6faf 0 22px, #fff 22px 44px);
+  border-radius: 8px 8px 0 0;
+}
+html[data-display="bakery"] .bakery-sign {
+  background: linear-gradient(180deg, #fff, #ffeef5);
+  border-bottom: 2px dashed #ffb8d4;
+}
+html[data-display="bakery"] .chrome-nav {
+  color: #9d3d6a;
+  background: #fff;
+  border: 1px dashed #ffb8d4;
+}
+html[data-display="bakery"] .chrome-nav-active {
+  background: #ffd6e8;
+  box-shadow: 0 2px 0 #ff9ec8;
+}
+html[data-display="bakery"] .bakery-case {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.55), transparent 30%),
+    var(--surface);
+  border-top: 8px solid #e8c4d4;
+}
+html[data-display="bakery"] .bakery-chalk {
+  background: #3d2a32;
+  color: #ffe8f2;
+  font-family: var(--font-script), cursive;
+  font-size: 22px;
+}
+html[data-display="bakery"] .bakery-welcome {
+  background: linear-gradient(180deg, #fff, #ffe8f2);
+}
+
+html[data-display="museum"] {
+  --win-blue: #c9a44a;
+}
+html[data-display="museum"] body {
+  color: #f4efe6;
+  font-family: var(--serif);
+  cursor: auto;
+  background-color: var(--desk);
+  background-image:
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.12) 0 2px, transparent 2px 28px),
+    linear-gradient(180deg, #4a3c2e, var(--desk) 40%, var(--desk-2));
+}
+html[data-display="museum"] .chrome-btn,
+html[data-display="museum"] .chrome-panel {
+  background: #f4efe6;
+  border: 1px solid #8b7355;
+  border-radius: 0;
+  box-shadow: 0 2px 0 #5c4033;
+  color: #2c2419;
+}
+html[data-display="museum"] .chrome-in {
+  background: #fffaf3;
+  border: 1px solid #8b7355;
+  box-shadow: none;
+  color: #2c2419;
+}
+html[data-display="museum"] .chrome-title {
+  background: linear-gradient(90deg, #5c4033, #8b7355);
+  color: #f4efe6;
+  font-family: var(--serif);
+}
+html[data-display="museum"] .chrome-bar,
+html[data-display="museum"] .status-cell {
+  background: #eae4d8;
+  color: #2c2419;
+  border-color: #8b7355;
+}
+html[data-display="museum"] .page-heading {
+  font-family: var(--serif);
+  color: #c9a44a;
+}
+html[data-display="museum"] .tab {
+  background: #eae4d8;
+  border: 1px solid #8b7355;
+  border-radius: 0;
+  color: #2c2419;
+  font-family: var(--serif);
+}
+html[data-display="museum"] .tab[data-active="true"] {
+  background: #f4efe6;
+}
+html[data-display="museum"] .library-shell {
+  background: #2c2419;
+  box-shadow: 0 0 0 8px #1a1610, 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+html[data-display="museum"] .library-plate {
+  background: linear-gradient(180deg, #3d3428, #2c2419);
+  border-bottom: 3px solid #c4a574;
+}
+html[data-display="museum"] .library-drawer {
+  background: linear-gradient(180deg, #5c4033, #3d2817);
+  color: #f4efe6;
+  border: 1px solid #c4a574;
+  font-family: var(--serif);
+}
+html[data-display="museum"] .chrome-nav-active.library-drawer {
+  background: #c4a574;
+  color: #2c2419;
+}
+html[data-display="museum"] .library-well {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 248, 230, 0.08), transparent 50%),
+    var(--surface);
+}
+html[data-display="museum"] .library-brass {
+  background: linear-gradient(180deg, #c4a574, #8b7355);
+  color: #2c2419;
+  font-family: var(--serif);
+  letter-spacing: 0.08em;
+}
+html[data-display="museum"] .library-welcome {
+  background: #1a1610;
+  border-bottom: 1px solid #8b7355;
+}
+
+html[data-display="alt"] {
+  --cream: #f0f0f0;
+  --lime: #c0ff00;
+  --win-blue: #ff2a4d;
+}
+html[data-display="alt"] body {
+  color: #eee;
+  font-family: var(--font-condensed), Impact, sans-serif;
+  cursor: auto;
+  background-color: #0a0a0a;
+  background-image:
+    radial-gradient(circle at 80% 10%, rgba(255, 42, 77, 0.25), transparent 40%),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px 8px),
+    linear-gradient(180deg, #1a1a1a, #0a0a0a);
+}
+html[data-display="alt"] .chrome-btn,
+html[data-display="alt"] .chrome-panel {
+  background: #111;
+  border: 2px solid var(--hot-pink);
+  border-radius: 0;
+  box-shadow: 4px 4px 0 var(--accent2);
+  color: #eee;
+}
+html[data-display="alt"] .chrome-in {
+  background: #0a0a0a;
+  border: 2px dashed #444;
+  box-shadow: none;
+  color: #eee;
+}
+html[data-display="alt"] .chrome-title {
+  background: var(--hot-pink);
+  color: #fff;
+  text-transform: uppercase;
+  font-family: var(--font-condensed), sans-serif;
+}
+html[data-display="alt"] .chrome-bar,
+html[data-display="alt"] .status-cell {
+  background: #151515;
+  color: #eee;
+  border-color: #333;
+}
+html[data-display="alt"] .page-heading {
+  font-family: var(--font-condensed), sans-serif;
+  font-style: normal;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--hot-pink);
+}
+html[data-display="alt"] .tab {
+  background: #1a1a1a;
+  border: 2px solid #333;
+  border-radius: 0;
+  color: #eee;
+  transform: rotate(-1deg);
+}
+html[data-display="alt"] .tab[data-active="true"] {
+  background: var(--hot-pink);
+  color: #fff;
+  transform: rotate(1deg);
+}
+html[data-display="alt"] .vinyl-shell {
+  background: #111;
+  box-shadow: 8px 8px 0 var(--hot-pink);
+}
+html[data-display="alt"] .vinyl-marquee {
+  background: #000;
+  border-bottom: 4px solid var(--accent2);
+}
+html[data-display="alt"] .vinyl-sticker {
+  background: #1a1a1a;
+  color: #eee;
+  border: 2px solid #eee;
+  transform: rotate(-2deg);
+}
+html[data-display="alt"] .chrome-nav-active.vinyl-sticker {
+  background: var(--accent2);
+  color: #111;
+  transform: rotate(2deg);
+}
+html[data-display="alt"] .vinyl-crate {
+  background:
+    repeating-linear-gradient(90deg, #161616 0 12px, #1e1e1e 12px 24px);
+}
+html[data-display="alt"] .vinyl-ticket {
+  background: #eee;
+  color: #111;
+  font-family: var(--font-condensed), sans-serif;
+  transform: rotate(-0.4deg);
+}
+html[data-display="alt"] .vinyl-welcome {
+  background: #000;
+  border-bottom: 2px dashed var(--hot-pink);
+}
+
+html[data-display="minimal"] {
+  --win-blue: #3d4a7a;
+  --cream: #3d4a7a;
+}
+html[data-display="minimal"] body {
+  color: #222;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  cursor: auto;
+  background: linear-gradient(180deg, var(--desk), var(--desk-2));
+}
+html[data-display="minimal"] .chrome-btn,
+html[data-display="minimal"] .chrome-panel {
+  background: #fff;
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  color: #222;
+}
+html[data-display="minimal"] .chrome-in {
+  background: #fff;
+  border: 1px solid #d8deea;
+  border-radius: 8px;
+  box-shadow: none;
+  color: #222;
+}
+html[data-display="minimal"] .chrome-title {
+  background: transparent;
+  color: var(--welcome-text);
+}
+html[data-display="minimal"] .chrome-bar,
+html[data-display="minimal"] .status-cell {
+  background: transparent;
+  color: var(--welcome-text);
+  border: none;
+  box-shadow: none;
+}
+html[data-display="minimal"] .page-heading {
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-style: normal;
+  color: var(--welcome-text);
+}
+html[data-display="minimal"] .tab {
+  background: #fff;
+  border: none;
+  border-radius: 10px 10px 0 0;
+  color: var(--welcome-text);
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.04);
+}
+html[data-display="minimal"] .tab[data-active="true"] {
+  background: var(--surface);
+}
+html[data-display="minimal"] .boutique-shell {
+  background: var(--surface);
+  border-radius: 20px;
+  box-shadow: 0 20px 50px rgba(60, 70, 110, 0.12);
+}
+html[data-display="minimal"] .chrome-nav {
+  color: var(--welcome-text);
+}
+html[data-display="minimal"] .chrome-nav-active {
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+html[data-display="bakery"] ::selection,
+html[data-display="museum"] ::selection,
+html[data-display="alt"] ::selection,
+html[data-display="minimal"] ::selection,
+html[data-display="cards"] ::selection,
+html[data-display="garage"] ::selection {
+  background: var(--hot-pink);
+  color: #fff;
+}
+
+html:not([data-display="window"]) .sparkle {
+  display: none;
+}
+
+/* ---- Wsshlist Cards -------------------------------------------------- */
+html[data-display="cards"] {
+  --win-blue: #c9a227;
+  --cream: #f4efe0;
+  --lime: #c9a227;
+}
+html[data-display="cards"] body {
+  color: #f4efe0;
+  font-family: var(--font-condensed), Impact, sans-serif;
+  cursor: auto;
+  background-color: #10261c;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(201, 162, 39, 0.2), transparent 50%),
+    linear-gradient(180deg, #1b3d2f, #10261c);
+}
+html[data-display="cards"] .chrome-btn,
+html[data-display="cards"] .chrome-panel {
+  background: #0b1f3a;
+  border: 2px solid #c9a227;
+  border-radius: 4px;
+  box-shadow: 0 4px 0 #071428;
+  color: #f4efe0;
+}
+html[data-display="cards"] .chrome-in {
+  background: #f4efe0;
+  border: 2px solid #c9a227;
+  box-shadow: none;
+  color: #0b1f3a;
+  border-radius: 2px;
+}
+html[data-display="cards"] .chrome-title {
+  background: linear-gradient(90deg, #0b1f3a, #1b3d2f);
+  color: #c9a227;
+  text-transform: uppercase;
+}
+html[data-display="cards"] .chrome-bar,
+html[data-display="cards"] .status-cell {
+  background: #123322;
+  color: #e8f0e4;
+  border-color: #c9a227;
+}
+html[data-display="cards"] .page-heading {
+  font-family: var(--font-condensed), sans-serif;
+  font-style: normal;
+  text-transform: uppercase;
+  color: #c9a227;
+}
+html[data-display="cards"] .tab {
+  background: #0b1f3a;
+  border: 2px solid #c9a227;
+  border-radius: 4px 4px 0 0;
+  color: #f4efe0;
+  text-transform: uppercase;
+}
+html[data-display="cards"] .tab[data-active="true"] {
+  background: #c9a227;
+  color: #0b1f3a;
+}
+html[data-display="cards"] .cards-shell {
+  background: #0b1f3a;
+  box-shadow: 0 0 0 6px #c9a227, 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+html[data-display="cards"] .cards-sign {
+  background: linear-gradient(180deg, #1b3d2f, #10261c);
+  border-bottom: 4px solid #c9a227;
+}
+html[data-display="cards"] .cards-tab {
+  background: #0b1f3a;
+  color: #f4efe0;
+  border: 1px solid #c9a227;
+  border-radius: 4px 4px 0 0;
+}
+html[data-display="cards"] .chrome-nav-active.cards-tab {
+  background: #c9a227;
+  color: #0b1f3a;
+}
+html[data-display="cards"] .cards-felt {
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.06), transparent 40%),
+    repeating-linear-gradient(0deg, #163528 0 2px, #1b3d2f 2px 8px);
+}
+html[data-display="cards"] .cards-guide {
+  background: #f4efe0;
+  color: #0b1f3a;
+  font-family: var(--font-condensed), sans-serif;
+  border-top: 3px dashed #c9a227;
+}
+html[data-display="cards"] .cards-welcome {
+  background: #10261c;
+  border-bottom: 2px solid #c9a227;
+}
+html[data-display="cards"] .card-face {
+  aspect-ratio: 2.5 / 3.5;
+}
+html[data-display="cards"] .frame {
+  background: linear-gradient(135deg, #fff6c8, #c9a227 30%, #8a6a18 55%, #e8c76a 80%, #fff6c8);
+  padding: 6px;
+  border-radius: 6px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45), 0 0 12px rgba(201, 162, 39, 0.35);
+}
+html[data-display="cards"] .frame-inner {
+  background: #0b1f3a;
+  border: 1px solid #071428;
+  border-radius: 3px;
+}
+html[data-display="cards"] .glass::after {
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.45) 0%, transparent 22%, rgba(180, 220, 255, 0.2) 40%, transparent 55%);
+  mix-blend-mode: screen;
+  opacity: 0.85;
+}
+html[data-display="cards"] .plaque {
+  background: #0b1f3a;
+  color: #f4efe0;
+  border: 1px solid #c9a227;
+  box-shadow: none;
+  font-family: var(--font-condensed), sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+html[data-display="cards"] .price-tag {
+  background: #c9a227;
+  color: #0b1f3a;
+  clip-path: none;
+  border-radius: 2px;
+  padding-left: 0.5rem;
+  font-family: var(--font-condensed), sans-serif;
+}
+html[data-display="cards"] .price-tag::before {
+  display: none;
+}
+
+/* ---- Wsshlist Garage ------------------------------------------------- */
+html[data-display="garage"] {
+  --win-blue: #c45c26;
+  --cream: #e8e4d4;
+  --lime: #6b7c3a;
+}
+html[data-display="garage"] body {
+  color: #e8e4d4;
+  font-family: var(--font-condensed), "Arial Narrow", sans-serif;
+  cursor: auto;
+  background-color: #1a1a16;
+  background-image:
+    radial-gradient(circle at 10% 0%, rgba(196, 92, 38, 0.18), transparent 40%),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px 16px),
+    linear-gradient(180deg, #2a2a24, #1a1a16);
+}
+html[data-display="garage"] .chrome-btn,
+html[data-display="garage"] .chrome-panel {
+  background: #3a3a32;
+  border: 2px solid #8a8f86;
+  border-radius: 2px;
+  box-shadow: 3px 3px 0 #111;
+  color: #e8e4d4;
+}
+html[data-display="garage"] .chrome-in {
+  background: #2a2a24;
+  border: 2px solid #6b7c3a;
+  box-shadow: none;
+  color: #e8e4d4;
+}
+html[data-display="garage"] .chrome-title {
+  background: #c45c26;
+  color: #1a1a16;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+html[data-display="garage"] .chrome-bar,
+html[data-display="garage"] .status-cell {
+  background: #2a2a24;
+  color: #e8e4d4;
+  border-color: #8a8f86;
+}
+html[data-display="garage"] .page-heading {
+  font-family: var(--font-condensed), sans-serif;
+  font-style: normal;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #c45c26;
+}
+html[data-display="garage"] .tab {
+  background: #3a3a32;
+  border: 2px solid #8a8f86;
+  border-radius: 0;
+  color: #e8e4d4;
+  text-transform: uppercase;
+}
+html[data-display="garage"] .tab[data-active="true"] {
+  background: #c45c26;
+  color: #1a1a16;
+}
+html[data-display="garage"] .garage-shell {
+  background: #2a2a24;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+}
+html[data-display="garage"] .garage-peg {
+  background:
+    radial-gradient(circle, #1a1a16 2px, transparent 2.5px) 0 0 / 16px 16px,
+    #3a3a32;
+  border-bottom: 6px solid #c45c26;
+}
+html[data-display="garage"] .garage-tag {
+  background: #e8e4d4;
+  color: #1a1a16;
+  border: 1px solid #c45c26;
+  box-shadow: 2px 2px 0 #111;
+}
+html[data-display="garage"] .chrome-nav-active.garage-tag {
+  background: #c45c26;
+  color: #fff;
+}
+html[data-display="garage"] .garage-bench {
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.25), transparent 20%),
+    repeating-linear-gradient(90deg, #35352e 0 40px, #3a3a32 40px 80px);
+}
+html[data-display="garage"] .garage-stamp {
+  background: #8a8f86;
+  color: #1a1a16;
+  font-family: var(--font-condensed), sans-serif;
+  letter-spacing: 0.12em;
+}
+html[data-display="garage"] .garage-welcome {
+  background: #2a2a24;
+  border-bottom: 2px solid #6b7c3a;
+}
+html[data-display="garage"] .frame {
+  background: #8a8f86;
+  padding: 5px;
+  border-radius: 0;
+  box-shadow: 4px 4px 0 #111, inset 0 0 0 1px #c45c26;
+}
+html[data-display="garage"] .frame-inner {
+  background: #1a1a16;
+  border: 1px solid #111;
+}
+html[data-display="garage"] .glass::after {
+  display: none;
+}
+html[data-display="garage"] .plaque {
+  background: #e8e4d4;
+  color: #1a1a16;
+  border: 2px solid #c45c26;
+  box-shadow: none;
+  font-family: var(--font-condensed), sans-serif;
+  text-transform: uppercase;
+}
+html[data-display="garage"] .price-tag {
+  background: #c45c26;
+  color: #fff;
+  clip-path: none;
+  border-radius: 0;
+  padding-left: 0.5rem;
+}
+html[data-display="garage"] .price-tag::before {
+  display: none;
 }

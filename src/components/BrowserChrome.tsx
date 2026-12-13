@@ -15,7 +15,7 @@ export function BrowserChrome({ children, status }: { children: ReactNode; statu
     <div className="bevel-out mx-auto my-3 w-[min(1400px,calc(100vw-16px))] flex-1 flex flex-col">
       <div className="win-titlebar flex items-center gap-2 px-2 py-1 select-none">
         <span className="inline-block h-4 w-4 bg-[conic-gradient(from_45deg,#ffd1ec,#8fd3ff,#c6ff5c,#ffd1ec)] [clip-path:polygon(50%_0,100%_50%,50%_100%,0_50%)]" />
-        <span className="font-bold text-[18px] tracking-wide">wsshlist™</span>
+        <span className="font-bold text-[18px] tracking-wide">wsshlist@mail</span>
         <span className="ml-auto flex gap-[2px]">
           <button type="button" className="bevel-out win-btn" aria-label="Minimize">
             _

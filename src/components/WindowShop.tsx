@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { api } from "@/lib/api";
 import type { Collection, Item } from "@/lib/db";
-import { AolHeader } from "./AolHeader";
+import { SceneHeader } from "./SceneHeader";
 import { DisplayWindow } from "./DisplayWindow";
 import { EditItemDialog } from "./EditItemDialog";
 import { PasteBar } from "./PasteBar";
@@ -159,7 +159,7 @@ export function WindowShop() {
 
   return (
     <>
-      <AolHeader />
+      <SceneHeader />
       <PasteBar busy={busy} onSubmit={addLink} targetListName={targetListName} />
       <Tabs
         collections={collections}
@@ -171,7 +171,7 @@ export function WindowShop() {
         onDelete={deleteTab}
       />
 
-      <section className="min-h-[420px] flex-1 border-t-2 border-[var(--chrome-light)] bg-[#0a2a5a] p-4 md:p-6 overflow-auto">
+      <section className="scene-well min-h-[420px] flex-1 overflow-auto p-4 md:p-6">
         {!loaded ? (
           <p className="text-center text-[var(--baby-blue)]">Loading the window…</p>
         ) : visible.length === 0 ? (
@@ -202,7 +202,7 @@ export function WindowShop() {
       {toast && (
         <div
           role="status"
-          className={`bevel-out fixed bottom-24 left-1/2 z-50 w-[min(560px,90vw)] -translate-x-1/2 px-4 py-3 text-[18px] shadow-xl ${
+          className={`chrome-panel fixed bottom-24 left-1/2 z-50 w-[min(560px,90vw)] -translate-x-1/2 px-4 py-3 text-[18px] shadow-xl ${
             toast.kind === "error" ? "text-[#800]" : toast.kind === "warn" ? "text-[#5a3a00]" : "text-black"
           }`}
         >
@@ -227,7 +227,7 @@ function EmptyWindow({ listName }: { listName: string | null }) {
       </p>
       <p className="mt-2 text-[18px] text-[var(--baby-blue)]">
         {listName
-          ? "Paste a product link in the Address bar above and it gets dressed automatically — photo, name, price."
+          ? "Paste a product link in the bar above and it gets dressed automatically — photo, name, price."
           : "Pick a list tab to start adding, or open Everything to browse every list together."}
       </p>
     </div>

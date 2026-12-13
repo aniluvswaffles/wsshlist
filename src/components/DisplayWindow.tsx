@@ -21,7 +21,7 @@ export function DisplayWindow({ item, index, onSwapPhoto, onEdit, onRemove, onTo
   return (
     <article className="frame group relative transition-transform duration-200 hover:-translate-y-1 hover:scale-[1.01]">
       <div className="frame-inner relative overflow-hidden">
-        <div className="glass spot relative aspect-[3/4]">
+        <div className="glass spot relative aspect-[3/4] card-face">
           <a href={item.url} target="_blank" rel="noreferrer" className="absolute inset-0 block" title={`Open at ${item.store}`}>
             <SmartImage
               src={item.image_url}
@@ -41,7 +41,7 @@ export function DisplayWindow({ item, index, onSwapPhoto, onEdit, onRemove, onTo
           {onToggleStar && (
             <button
               type="button"
-              className="absolute left-2 bottom-10 z-10 bevel-out px-2 py-[1px] text-[18px] leading-none text-black"
+              className="chrome-btn absolute left-2 bottom-10 z-10 px-2 py-[1px] text-[18px] leading-none"
               onClick={(e) => {
                 e.preventDefault();
                 onToggleStar(item);
@@ -59,20 +59,20 @@ export function DisplayWindow({ item, index, onSwapPhoto, onEdit, onRemove, onTo
             </div>
           )}
 
-          <div className="absolute inset-x-0 bottom-0 flex translate-y-full justify-center gap-1 bg-[var(--win-gray)] p-1 text-[15px] text-black opacity-0 transition-all duration-200 group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100">
+          <div className="chrome-bar absolute inset-x-0 bottom-0 flex translate-y-full justify-center gap-1 p-1 text-[15px] opacity-0 transition-all duration-200 group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100">
             <button
               type="button"
-              className="bevel-out px-2 disabled:text-[#808080]"
+              className="chrome-btn px-2 disabled:opacity-50"
               onClick={() => onSwapPhoto(item)}
               disabled={!canSwap}
               title="Cycle to the next product photo"
             >
               ↻ photo
             </button>
-            <button type="button" className="bevel-out px-2" onClick={() => onEdit(item)}>
+            <button type="button" className="chrome-btn px-2" onClick={() => onEdit(item)}>
               ✎ edit
             </button>
-            <button type="button" className="bevel-out px-2 text-[#800]" onClick={() => onRemove(item)}>
+            <button type="button" className="chrome-btn px-2 text-[#800]" onClick={() => onRemove(item)}>
               × remove
             </button>
           </div>

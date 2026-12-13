@@ -1,6 +1,7 @@
 /** Saved look: preset palette + how wishlist cards are styled. */
 
-export type DisplayMode = "window" | "museum" | "bakery" | "alt" | "minimal";
+export const DISPLAY_MODES = ["window", "museum", "bakery", "alt", "minimal", "cards", "garage"] as const;
+export type DisplayMode = (typeof DISPLAY_MODES)[number];
 
 export type AppearanceColors = {
   desk: string;
@@ -41,7 +42,7 @@ export const APPEARANCE_PRESETS: AppearancePreset[] = [
   {
     id: "y2k",
     label: "Y2K",
-    blurb: "Gold window displays — the classic wsshlist look.",
+    blurb: "wsshlist@mail — AOL / Win98 browser, gold shop windows.",
     display: "window",
     swatch: ["#3a6ea5", "#ff4fb8", "#e8c76a", "#8fd3ff"],
     colors: {
@@ -57,7 +58,7 @@ export const APPEARANCE_PRESETS: AppearancePreset[] = [
   {
     id: "coquette",
     label: "Coquette",
-    blurb: "Pastel bakery case — ribbons, blush, and frosting.",
+    blurb: "wsshlist pâtisserie — striped awning, pastry case, ribbon nav.",
     display: "bakery",
     swatch: ["#ffd6e8", "#ff8ec8", "#fff5f8", "#f9c4d8"],
     colors: {
@@ -73,7 +74,7 @@ export const APPEARANCE_PRESETS: AppearancePreset[] = [
   {
     id: "academia",
     label: "Academia",
-    blurb: "Museum walls and gilt frames — quiet gallery energy.",
+    blurb: "Museum of Wsshlist — wood, brass, catalog drawers, gilt frames.",
     display: "museum",
     swatch: ["#2c2419", "#5c4033", "#f4efe6", "#8b7355"],
     colors: {
@@ -89,7 +90,7 @@ export const APPEARANCE_PRESETS: AppearancePreset[] = [
   {
     id: "alternative",
     label: "Alternative",
-    blurb: "Dark room, torn edges, neon accents.",
+    blurb: "Wsshlist Records — neon marquee, sticker nav, crates.",
     display: "alt",
     swatch: ["#0d0d0d", "#ff2a4d", "#1a1a1a", "#c0ff00"],
     colors: {
@@ -105,7 +106,7 @@ export const APPEARANCE_PRESETS: AppearancePreset[] = [
   {
     id: "soft",
     label: "Soft web",
-    blurb: "Clean cards on a calm gradient — minimal chrome.",
+    blurb: "Wsshlist Boutique — quiet type, no Win98 chrome.",
     display: "minimal",
     swatch: ["#e8ecf4", "#6b7fd7", "#ffffff", "#a8b4e8"],
     colors: {
@@ -116,6 +117,38 @@ export const APPEARANCE_PRESETS: AppearancePreset[] = [
       accent2: "#a8b4e8",
       gold: "#e8c76a",
       welcome: "#3d4a7a",
+    },
+  },
+  {
+    id: "cards",
+    label: "Cards",
+    blurb: "Wsshlist Cards — felt counter, top-loaders, foil sports cards.",
+    display: "cards",
+    swatch: ["#1b3d2f", "#c9a227", "#0b1f3a", "#f4efe0"],
+    colors: {
+      desk: "#1b3d2f",
+      desk2: "#10261c",
+      surface: "#0b1f3a",
+      accent: "#c9a227",
+      accent2: "#e8f0e4",
+      gold: "#e8c76a",
+      welcome: "#f4efe0",
+    },
+  },
+  {
+    id: "garage",
+    label: "Garage",
+    blurb: "Wsshlist Garage — pegboard, stencil type, workbench shelves.",
+    display: "garage",
+    swatch: ["#2a2a24", "#c45c26", "#6b7c3a", "#8a8f86"],
+    colors: {
+      desk: "#2a2a24",
+      desk2: "#1a1a16",
+      surface: "#3a3a32",
+      accent: "#c45c26",
+      accent2: "#6b7c3a",
+      gold: "#8a8f86",
+      welcome: "#e8e4d4",
     },
   },
 ];
@@ -149,9 +182,7 @@ export function parseAppearance(raw: string | null): Appearance {
         if (typeof v === "string" && /^#[0-9a-f]{3,8}$/i.test(v)) colors[k] = v;
       }
     }
-    const display = (["window", "museum", "bakery", "alt", "minimal"] as const).includes(j.display as DisplayMode)
-      ? (j.display as DisplayMode)
-      : base.display;
+    const display = DISPLAY_MODES.includes(j.display as DisplayMode) ? (j.display as DisplayMode) : base.display;
     return { presetId, display, colors };
   } catch {
     return { ...DEFAULT_APPEARANCE, colors: { ...DEFAULT_APPEARANCE.colors } };

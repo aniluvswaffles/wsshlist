@@ -40,12 +40,12 @@ export function SurprisePage() {
         subtitle="Can't decide? Let the window pick something for you. Treat yourself (or don't)."
       />
       <div className="flex-1 overflow-auto p-4 md:p-6 flex flex-col items-center gap-6">
-        <div className="bevel-out bg-[var(--win-gray)] text-black p-4 flex flex-wrap items-center gap-3">
+        <div className="chrome-panel p-4 flex flex-wrap items-center gap-3">
           <label className="flex items-center gap-2 text-[18px]">
             <input type="checkbox" checked={starredOnly} onChange={(e) => setStarredOnly(e.target.checked)} />
             Stars only
           </label>
-          <button type="button" className="bevel-out px-6 py-2 text-[22px] font-bold" onClick={pick} disabled={busy}>
+          <button type="button" className="chrome-btn px-6 py-2 text-[22px] font-bold" onClick={pick} disabled={busy}>
             {busy ? "Spinning…" : "✦ Pick for me"}
           </button>
         </div>

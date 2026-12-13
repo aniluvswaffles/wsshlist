@@ -18,7 +18,7 @@ export function HelpPage() {
             </li>
             <li>Copy a product page URL.</li>
             <li>
-              Paste it into the Address bar on{" "}
+              Paste it into the bar on{" "}
               <Link href="/" className="underline text-[var(--hot-pink)]">
                 Window
               </Link>{" "}
@@ -74,7 +74,7 @@ export function HelpPage() {
 
 function Panel({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="bevel-out bg-[var(--win-gray)] text-black p-4">
+    <section className="chrome-panel p-4">
       <h2 className="font-serif italic text-[22px] text-[var(--win-blue)] mb-2">{title}</h2>
       <div className="text-[17px] leading-snug">{children}</div>
     </section>

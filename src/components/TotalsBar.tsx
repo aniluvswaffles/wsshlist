@@ -20,7 +20,7 @@ export function TotalsBar({ items, tabName }: Props) {
     : "★ the window is empty ★ paste a product link up top and watch it get dressed ★ you've got style ★";
 
   return (
-    <footer className="sticky bottom-0 z-40 bg-[var(--win-gray)] p-[3px] text-black shadow-[0_-6px_20px_rgba(0,0,0,0.5)]">
+    <footer className="chrome-bar sticky bottom-0 z-40 p-[3px] shadow-[0_-6px_20px_rgba(0,0,0,0.25)]">
       <div className="status-cell marquee mb-[3px] px-2 py-[2px] text-[17px] text-[var(--win-blue)]">
         <span>{ticker}</span>
       </div>

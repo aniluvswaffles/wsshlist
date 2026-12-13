@@ -102,11 +102,11 @@ export function ExportPage() {
     <div className="flex flex-1 flex-col min-h-0">
       <PageHeader title="Export" subtitle="Copy a list, download a CSV, or print — send your haul to a friend." />
       <div className="flex-1 overflow-auto p-4 md:p-6 space-y-4">
-        <div className="bevel-out bg-[var(--win-gray)] text-black p-3 flex flex-wrap items-center gap-2">
+        <div className="chrome-panel p-3 flex flex-wrap items-center gap-2">
           <label className="text-[17px]">
             Export{" "}
             <select
-              className="bevel-in ml-1 px-2 py-1 font-[inherit]"
+              className="chrome-in ml-1 px-2 py-1 font-[inherit]"
               value={String(filter)}
               onChange={(e) => {
                 const v = e.target.value;
@@ -122,18 +122,18 @@ export function ExportPage() {
               ))}
             </select>
           </label>
-          <button type="button" className="bevel-out px-3 py-1 text-[17px]" onClick={copyText} disabled={!loaded}>
+          <button type="button" className="chrome-btn px-3 py-1 text-[17px]" onClick={copyText} disabled={!loaded}>
             {copied ? "Copied!" : "Copy list"}
           </button>
-          <button type="button" className="bevel-out px-3 py-1 text-[17px]" onClick={downloadCsv} disabled={!loaded}>
+          <button type="button" className="chrome-btn px-3 py-1 text-[17px]" onClick={downloadCsv} disabled={!loaded}>
             Download CSV
           </button>
-          <button type="button" className="bevel-out px-3 py-1 text-[17px]" onClick={printList} disabled={!loaded}>
+          <button type="button" className="chrome-btn px-3 py-1 text-[17px]" onClick={printList} disabled={!loaded}>
             Print
           </button>
         </div>
 
-        <pre className="bevel-in bg-white text-black p-4 text-[16px] whitespace-pre-wrap max-h-[480px] overflow-auto">
+        <pre className="chrome-in p-4 text-[16px] whitespace-pre-wrap max-h-[480px] overflow-auto">
           {loaded ? textList || "(nothing to export)" : "Loading…"}
         </pre>
       </div>

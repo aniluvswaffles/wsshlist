@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { BrowserChrome } from "./BrowserChrome";
+import { AppChrome } from "./AppChrome";
 import { SparkleTrail } from "./SparkleTrail";
 import { ThemeProvider } from "./ThemeProvider";
 
@@ -9,7 +9,7 @@ export function AppShell({ children, status }: { children: ReactNode; status?: s
   return (
     <ThemeProvider>
       <SparkleTrail />
-      <BrowserChrome status={status}>{children}</BrowserChrome>
+      <AppChrome status={status}>{children}</AppChrome>
     </ThemeProvider>
   );
 }

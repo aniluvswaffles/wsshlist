@@ -69,24 +69,24 @@ export function BudgetPage() {
       <PageHeader title="Budget" subtitle="Set a spending ceiling and watch the window fill up against it." />
 
       <div className="flex-1 overflow-auto p-4 md:p-6 space-y-4">
-        <div className="bevel-out bg-[var(--win-gray)] text-black p-4 max-w-xl">
+        <div className="chrome-panel p-4 max-w-xl">
           <label className="grid gap-1 text-[18px]">
             Wishlist budget (USD)
             <div className="flex gap-2">
               <input
-                className="bevel-in flex-1 px-2 py-1 font-[inherit] text-[22px] outline-none"
+                className="chrome-in flex-1 px-2 py-1 font-[inherit] text-[22px] outline-none"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="e.g. 250"
                 inputMode="decimal"
               />
-              <button type="button" className="bevel-out px-4 py-1 text-[18px]" onClick={saveBudget} disabled={saving}>
+              <button type="button" className="chrome-btn px-4 py-1 text-[18px]" onClick={saveBudget} disabled={saving}>
                 {saving ? "…" : "Set"}
               </button>
               {budget != null && (
                 <button
                   type="button"
-                  className="bevel-out px-3 py-1 text-[17px] text-[#800]"
+                  className="chrome-btn px-3 py-1 text-[17px] text-[#800]"
                   onClick={async () => {
                     setInput("");
                     await api("/api/budget", { method: "PUT", body: JSON.stringify({ budget_cents: null }) });
@@ -107,7 +107,7 @@ export function BudgetPage() {
         </div>
 
         {budget != null && (
-          <div className="bevel-out bg-[var(--win-gray)] text-black p-4 max-w-3xl">
+          <div className="chrome-panel p-4 max-w-3xl">
             <div className="flex justify-between text-[18px] mb-2">
               <span>
                 Spent {formatMoney(spent, primaryCurrency)} of {formatMoney(budget, primaryCurrency)}
@@ -116,7 +116,7 @@ export function BudgetPage() {
                 {over ? `Over by ${formatMoney(Math.abs(remaining!), primaryCurrency)}` : `${formatMoney(remaining!, primaryCurrency)} left`}
               </span>
             </div>
-            <div className="bevel-in h-6 p-[2px] bg-white">
+            <div className="chrome-in h-6 p-[2px] bg-white">
               <div
                 className="h-full dressing"
                 style={{
@@ -130,7 +130,7 @@ export function BudgetPage() {
           </div>
         )}
 
-        <div className="bevel-out bg-[var(--win-gray)] text-black p-4 max-w-3xl">
+        <div className="chrome-panel p-4 max-w-3xl">
           <h2 className="font-serif italic text-[22px] text-[var(--win-blue)] mb-3">By store</h2>
           {data.by_store.length === 0 ? (
             <p className="opacity-60">Nothing priced yet.</p>
@@ -162,7 +162,7 @@ export function BudgetPage() {
 
 function Stat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="bevel-out bg-[var(--win-gray)] text-black px-4 py-3">
+    <div className="chrome-panel px-4 py-3">
       <div className="text-[15px] opacity-70">{label}</div>
       <div className="text-[28px] font-bold leading-none mt-1">{value}</div>
     </div>

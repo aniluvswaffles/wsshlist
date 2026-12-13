@@ -68,9 +68,9 @@ export function NotesPage() {
         subtitle="Sizes, coupons, “ask mom about this,” whatever — sticky notes for your haul."
       />
       <div className="flex flex-1 min-h-0">
-        <aside className="w-[220px] shrink-0 border-r border-[var(--win-dark)] bg-[var(--win-gray)] text-black flex flex-col">
+        <aside className="chrome-bar w-[220px] shrink-0 flex flex-col">
           <div className="p-2 border-b border-[var(--win-dark)]">
-            <button type="button" className="bevel-out w-full py-1 text-[17px]" onClick={create}>
+            <button type="button" className="chrome-btn w-full py-1 text-[17px]" onClick={create}>
               + New note
             </button>
           </div>
@@ -98,19 +98,19 @@ export function NotesPage() {
             <p className="m-auto text-[18px] opacity-60">Pick a note or create one.</p>
           ) : (
             <>
-              <div className="flex items-center gap-2 border-b border-[var(--win-dark)] bg-[var(--win-gray)] px-3 py-2">
+              <div className="chrome-bar flex items-center gap-2 px-3 py-2">
                 <input
-                  className="bevel-in flex-1 px-2 py-1 font-[inherit] text-[20px] outline-none"
+                  className="chrome-in flex-1 px-2 py-1 font-[inherit] text-[20px] outline-none"
                   value={title}
                   onChange={(e) => {
                     setTitle(e.target.value);
                     setDirty(true);
                   }}
                 />
-                <button type="button" className="bevel-out px-3 py-1 text-[17px] disabled:text-[#808080]" onClick={save} disabled={!dirty}>
+                <button type="button" className="chrome-btn px-3 py-1 text-[17px] disabled:text-[#808080]" onClick={save} disabled={!dirty}>
                   Save
                 </button>
-                <button type="button" className="bevel-out px-3 py-1 text-[17px] text-[#800]" onClick={remove}>
+                <button type="button" className="chrome-btn px-3 py-1 text-[17px] text-[#800]" onClick={remove}>
                   Delete
                 </button>
               </div>

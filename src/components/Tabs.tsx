@@ -58,11 +58,11 @@ export function Tabs({ collections, active, counts, onSelect, onCreate, onRename
               onKeyDown={(e) => {
                 if (e.key === "Escape") setRenamingId(null);
               }}
-              className="bevel-in w-28 px-1 font-[inherit] text-[17px] outline-none"
+              className="chrome-in w-28 px-1 font-[inherit] text-[17px] outline-none"
               maxLength={40}
               aria-label="Rename list"
             />
-            <button type="submit" className="bevel-out px-2 text-[14px]">
+            <button type="submit" className="chrome-btn px-2 text-[14px]">
               OK
             </button>
           </form>
@@ -134,9 +134,9 @@ export function Tabs({ collections, active, counts, onSelect, onCreate, onRename
               if (!name.trim()) setAdding(false);
             }}
             placeholder="list name"
-            className="bevel-in w-32 px-1 font-[inherit] text-[17px] outline-none"
+            className="chrome-in w-32 px-1 font-[inherit] text-[17px] outline-none"
           />
-          <button type="submit" className="bevel-out px-2 text-[15px]">
+          <button type="submit" className="chrome-btn px-2 text-[15px]">
             OK
           </button>
         </form>

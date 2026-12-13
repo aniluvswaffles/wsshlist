@@ -13,7 +13,7 @@ export function AolHeader() {
             Welcome to
           </p>
           <h1 className="aol-logo font-serif text-[52px] md:text-[80px] leading-none italic tracking-[0.04em]">
-            wsshlist
+            wsshlist@mail
           </h1>
           <p className="mt-2 text-[18px] md:text-[22px] text-[var(--welcome-text)]">
             ★ paste a product link · dress your window ★

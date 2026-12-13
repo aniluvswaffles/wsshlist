@@ -14,11 +14,13 @@ import { useAppearance } from "./ThemeProvider";
 import { PageHeader } from "./PageHeader";
 
 const DISPLAY_OPTIONS: { id: DisplayMode; label: string; hint: string }[] = [
-  { id: "window", label: "Shop window", hint: "Gold frames & spotlight (Y2K classic)" },
-  { id: "museum", label: "Museum", hint: "Gilt frames & gallery plaques" },
-  { id: "bakery", label: "Bakery case", hint: "Pastel trays & ribbon tags" },
-  { id: "alt", label: "Alt rack", hint: "Dark wall, torn labels, neon" },
-  { id: "minimal", label: "Minimal", hint: "Flat cards, soft shadow" },
+  { id: "window", label: "AOL shop window", hint: "The only Win98 / AOL browser shell — wsshlist@mail" },
+  { id: "museum", label: "Museum / library", hint: "Museum of Wsshlist — wood, brass, gilt frames" },
+  { id: "bakery", label: "Bakery storefront", hint: "wsshlist pâtisserie — awning and pastry case" },
+  { id: "alt", label: "Vinyl shop", hint: "Wsshlist Records — neon, stickers, crates" },
+  { id: "minimal", label: "Soft boutique", hint: "Wsshlist Boutique — quiet header" },
+  { id: "cards", label: "Sports card shop", hint: "Wsshlist Cards — felt, foil, top-loaders" },
+  { id: "garage", label: "Garage / workshop", hint: "Wsshlist Garage — pegboard and workbench" },
 ];
 
 const COLOR_LABELS: Record<keyof AppearanceColors, string> = {
@@ -34,13 +36,27 @@ const COLOR_LABELS: Record<keyof AppearanceColors, string> = {
 function MiniPreview({ presetId, display }: { presetId: string; display: DisplayMode }) {
   const p = APPEARANCE_PRESETS.find((x) => x.id === presetId);
   const c = p?.colors ?? APPEARANCE_PRESETS[0]!.colors;
+  const chrome =
+    display === "bakery"
+      ? "repeating-linear-gradient(90deg,#ff6faf 0 16px,#fff 16px 32px)"
+      : display === "museum"
+        ? "linear-gradient(90deg,#5c4033,#c4a574,#5c4033)"
+        : display === "alt"
+          ? "linear-gradient(90deg,#111,#ff2a4d,#111)"
+          : display === "minimal"
+            ? c.surface
+            : display === "cards"
+              ? "linear-gradient(90deg,#10261c,#c9a227,#10261c)"
+              : display === "garage"
+                ? "repeating-linear-gradient(90deg,#3a3a32 0 10px,#2a2a24 10px 20px)"
+                : "linear-gradient(90deg,#000080,#1084d0)";
   return (
     <div
       className="pointer-events-none h-24 w-full overflow-hidden rounded-sm border border-black/20"
       style={{ background: `linear-gradient(180deg, ${c.desk}, ${c.desk2})` }}
-      data-display-preview={display}
     >
-      <div className="m-2 flex gap-2 justify-center pt-1">
+      <div className="h-3 w-full" style={{ background: chrome }} />
+      <div className="m-2 flex gap-2 justify-center">
         <div
           className={`h-14 w-10 shrink-0 overflow-hidden ${
             display === "bakery" ? "rounded-xl border-2 border-pink-300" : display === "minimal" ? "rounded bg-white shadow" : ""
@@ -117,11 +133,14 @@ export function LookPage() {
   }
 
   return (
-    <div className="flex flex-col min-h-0 flex-1 text-white">
-      <PageHeader title="Look & feel" subtitle="Pick a vibe — colors and how your wishlist items show up." />
+    <div className="flex flex-col min-h-0 flex-1">
+      <PageHeader
+        title="Look & feel"
+        subtitle="Each preset restyles the whole venue — chrome, type, and cards. Only Y2K keeps AOL."
+      />
       <div className="flex-1 overflow-y-auto p-4 md:p-6">
         <section className="mb-8">
-          <h2 className="mb-3 text-[22px] font-bold pixel-shadow-light">Preset palettes</h2>
+          <h2 className="page-heading mb-3 text-[22px] font-bold">Preset palettes</h2>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {APPEARANCE_PRESETS.map((p) => {
               const active = draft.presetId === p.id;
@@ -130,7 +149,7 @@ export function LookPage() {
                   key={p.id}
                   type="button"
                   onClick={() => pickPreset(p.id)}
-                  className={`bevel-out text-left text-black p-3 transition-transform hover:-translate-y-0.5 ${
+                  className={`chrome-panel text-left p-3 transition-transform hover:-translate-y-0.5 ${
                     active ? "outline outline-2 outline-[var(--hot-pink)]" : ""
                   }`}
                 >
@@ -149,14 +168,14 @@ export function LookPage() {
         </section>
 
         <section className="mb-8 grid gap-4 lg:grid-cols-2">
-          <div className="bevel-out p-4 text-black">
-            <h2 className="mb-3 text-[22px] font-bold">Item display style</h2>
+          <div className="chrome-panel p-4">
+            <h2 className="mb-3 text-[22px] font-bold">Venue / display style</h2>
             <p className="mb-3 text-[16px] opacity-90">
-              This changes how cards look on Window, Stars, and Surprise — not just the colors.
+              This switches the entire shell (header, nav, paste bar) plus how cards look.
             </p>
             <div className="grid gap-2">
               {DISPLAY_OPTIONS.map((opt) => (
-                <label key={opt.id} className="flex cursor-pointer items-start gap-2 bevel-in bg-white p-2">
+                <label key={opt.id} className="chrome-in flex cursor-pointer items-start gap-2 p-2">
                   <input
                     type="radio"
                     name="display"
@@ -173,7 +192,7 @@ export function LookPage() {
             </div>
           </div>
 
-          <div className="bevel-out p-4 text-black">
+          <div className="chrome-panel p-4">
             <h2 className="mb-3 text-[22px] font-bold">Custom colors</h2>
             <p className="mb-3 text-[16px] opacity-90">Tweak any swatch — saves as a custom theme.</p>
             <div className="grid gap-2">
@@ -193,13 +212,13 @@ export function LookPage() {
         </section>
 
         <div className="flex flex-wrap items-center gap-3">
-          <button type="button" className="bevel-out px-6 py-2 font-bold text-black" onClick={save} disabled={saving}>
+          <button type="button" className="chrome-btn px-6 py-2 font-bold" onClick={save} disabled={saving}>
             {saving ? "Saving…" : "Save look"}
           </button>
           {saved && <span className="text-[var(--lime)] text-[18px] font-bold">Saved — enjoy your new window!</span>}
           <button
             type="button"
-            className="bevel-out px-4 py-2 text-black"
+            className="chrome-btn px-4 py-2"
             onClick={() => {
               const y2k = appearanceFromPreset("y2k");
               setDraft(y2k);
