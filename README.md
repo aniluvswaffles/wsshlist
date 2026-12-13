@@ -23,11 +23,14 @@ cd path/to/wsshlist
 ```bash
 npm install
 npx playwright install chromium   # one-time, for stores that block plain fetches
+npm run dev
 ```
 
 After Chromium finishes installing, start the app from the **same** terminal:
 
+Now whenever you want to run it, just put these commands in terminal <3
 ```bash
+cd path/to/wsshlist
 npm run dev
 ```
 
