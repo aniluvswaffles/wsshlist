@@ -1,6 +1,6 @@
 # wsshlist
 
-Paste a product link, get a dressed display window: photo, name, store, price, running total. Styled like a department-store holiday window inside a 1999 AOL browser.
+Paste a product link, get a dressed display window: photo, name, store, price, running total. Styled like however YOU choose :))).
 
 ## Run it
 
@@ -12,13 +12,13 @@ You need a terminal so you can type the commands below. Do this first:
 - **Windows:** press **Windows**, type **PowerShell** or **Command Prompt**, press **Enter**.
 - **In Cursor / VS Code:** **Terminal → New Terminal** (or **Control + \`** / **Control + ~**).
 
-Then `cd` into this project folder (the one that contains `package.json`):
+Then `cd` into this project folder (the one that contains `package.json`). Swap `path/to/wsshlist` for the real folder on your computer:
 
 ```bash
 cd path/to/wsshlist
 ```
 
-### Install and start
+### First time: install
 
 ```bash
 npm install
@@ -28,6 +28,15 @@ npx playwright install chromium   # one-time, for stores that block plain fetche
 After Chromium finishes installing, start the app from the **same** terminal:
 
 ```bash
+npm run dev
+```
+
+### Every other time
+
+Whenever you want to run it, just put these commands in terminal <3
+
+```bash
+cd path/to/wsshlist
 npm run dev
 ```
 
@@ -43,6 +52,7 @@ When it says the server is ready, open **http://localhost:3000** in your browser
 | **Budget** | Set a spending cap; totals by store |
 | **Stars** | Shortlist — star items from the Window |
 | **Surprise** | Random pick when you can't decide |
+| **Look** | Colors, palettes, and how items are displayed |
 | **Export** | Copy list, download CSV, or print |
 | **Help** | How to use wsshlist |
 
