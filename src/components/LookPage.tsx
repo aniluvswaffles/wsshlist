@@ -14,9 +14,11 @@ import { useAppearance } from "./ThemeProvider";
 import { PageHeader } from "./PageHeader";
 
 const DISPLAY_OPTIONS: { id: DisplayMode; label: string; hint: string }[] = [
-  { id: "window", label: "Shop window", hint: "Gold frames & spotlight (Y2K classic)" },
-  { id: "museum", label: "Museum", hint: "Gilt frames & gallery plaques" },
-  { id: "bakery", label: "Bakery case", hint: "Pastel trays & ribbon tags" },
+  { id: "window", label: "Shop window", hint: "Brass display trim & warm spotlights" },
+  { id: "garage", label: "Garage showroom", hint: "Chrome bumpers, headlights & grille details" },
+  { id: "museum", label: "Academia gallery", hint: "Alternating gilt frames & marble plinths" },
+  { id: "bakery", label: "Bakery case", hint: "Scalloped cake trays & pastry-stand bases" },
+  { id: "vinyl", label: "Vinyl record shop", hint: "Square album sleeves on a wood record shelf" },
   { id: "alt", label: "Alt rack", hint: "Dark wall, torn labels, neon" },
   { id: "minimal", label: "Minimal", hint: "Flat cards, soft shadow" },
 ];
@@ -36,39 +38,16 @@ function MiniPreview({ presetId, display }: { presetId: string; display: Display
   const c = p?.colors ?? APPEARANCE_PRESETS[0]!.colors;
   return (
     <div
-      className="pointer-events-none h-24 w-full overflow-hidden rounded-sm border border-black/20"
+      className="theme-preview pointer-events-none flex h-24 w-full items-center justify-center gap-2 overflow-hidden rounded-sm border border-black/20"
       style={{ background: `linear-gradient(180deg, ${c.desk}, ${c.desk2})` }}
       data-display-preview={display}
     >
-      <div className="m-2 flex gap-2 justify-center pt-1">
-        <div
-          className={`h-14 w-10 shrink-0 overflow-hidden ${
-            display === "bakery" ? "rounded-xl border-2 border-pink-300" : display === "minimal" ? "rounded bg-white shadow" : ""
-          }`}
-          style={{
-            background:
-              display === "museum"
-                ? `linear-gradient(135deg, ${c.gold}, #5c4033)`
-                : display === "alt"
-                  ? "#111"
-                  : `linear-gradient(135deg, ${c.gold}, #9a7a2a)`,
-            padding: display === "museum" ? 3 : display === "window" ? 2 : 0,
-          }}
-        >
-          <div className="h-full w-full bg-[#334]" />
+      {[0, 1].map((index) => (
+        <div key={index} className="preview-frame">
+          <div className="preview-art" />
+          <div className="preview-label" />
         </div>
-        <div
-          className={`h-14 w-10 shrink-0 overflow-hidden ${
-            display === "bakery" ? "rounded-xl border-2 border-pink-300" : ""
-          }`}
-          style={{
-            background: display === "alt" ? "#1a1a1a" : `linear-gradient(135deg, ${c.gold}, #9a7a2a)`,
-            padding: 2,
-          }}
-        >
-          <div className="h-full w-full bg-[#556]" />
-        </div>
-      </div>
+      ))}
     </div>
   );
 }
@@ -117,7 +96,7 @@ export function LookPage() {
   }
 
   return (
-    <div className="flex flex-col min-h-0 flex-1 text-white">
+    <div className="flex flex-col min-h-0 flex-1 text-[var(--surface-text)]">
       <PageHeader title="Look & feel" subtitle="Pick a vibe — colors and how your wishlist items show up." />
       <div className="flex-1 overflow-y-auto p-4 md:p-6">
         <section className="mb-8">
@@ -196,7 +175,11 @@ export function LookPage() {
           <button type="button" className="bevel-out px-6 py-2 font-bold text-black" onClick={save} disabled={saving}>
             {saving ? "Saving…" : "Save look"}
           </button>
-          {saved && <span className="text-[var(--lime)] text-[18px] font-bold">Saved — enjoy your new window!</span>}
+          {saved && (
+            <span className="bg-white px-2 py-1 text-[var(--win-blue)] text-[18px] font-bold">
+              Saved — enjoy your new window!
+            </span>
+          )}
           <button
             type="button"
             className="bevel-out px-4 py-2 text-black"

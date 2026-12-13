@@ -173,7 +173,7 @@ export function WindowShop() {
 
       <section className="min-h-[420px] flex-1 border-t-2 border-[var(--chrome-light)] bg-[#0a2a5a] p-4 md:p-6 overflow-auto">
         {!loaded ? (
-          <p className="text-center text-[var(--baby-blue)]">Loading the window…</p>
+          <p className="text-center text-white">Loading the window…</p>
         ) : visible.length === 0 ? (
           <EmptyWindow listName={targetListName} />
         ) : (
@@ -219,13 +219,15 @@ function EmptyWindow({ listName }: { listName: string | null }) {
     <div className="mx-auto max-w-[560px] py-10 text-center">
       <div className="frame mx-auto w-[220px]">
         <div className="frame-inner glass spot relative aspect-[3/4] flex items-center justify-center">
-          <span className="font-serif italic text-[26px] text-[var(--gold-light)] opacity-80">coming soon</span>
+          <span className="border border-black/40 bg-white px-2 py-1 font-serif text-[26px] italic text-[#222] shadow">
+            coming soon
+          </span>
         </div>
       </div>
-      <p className="mt-6 text-[22px] text-[var(--cream)] pixel-shadow">
+      <p className="mt-6 text-[22px] text-white pixel-shadow">
         {listName ? `"${listName}" is empty.` : "Nothing in this window yet."}
       </p>
-      <p className="mt-2 text-[18px] text-[var(--baby-blue)]">
+      <p className="mt-2 text-[18px] text-[#e8eef5]">
         {listName
           ? "Paste a product link in the Address bar above and it gets dressed automatically — photo, name, price."
           : "Pick a list tab to start adding, or open Everything to browse every list together."}

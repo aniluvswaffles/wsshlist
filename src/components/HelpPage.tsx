@@ -9,17 +9,17 @@ export function HelpPage() {
   return (
     <div className="flex flex-1 flex-col min-h-0">
       <PageHeader title="Help" subtitle="You've got style. Here's how to use wsshlist." />
-      <div className="flex-1 overflow-auto p-4 md:p-6 space-y-4 text-[18px] text-[var(--cream)] max-w-3xl">
+      <div className="flex-1 overflow-auto p-4 md:p-6 space-y-4 text-[18px] text-[var(--surface-text)] max-w-3xl">
         <Panel title="The one-step wishlist">
           <ol className="list-decimal pl-5 space-y-1">
             <li>
-              Browse any store (start from <Link href="/stores" className="underline text-[var(--baby-blue)]">Stores</Link>
+              Browse any store (start from <Link href="/stores" className="underline font-bold">Stores</Link>
               ).
             </li>
             <li>Copy a product page URL.</li>
             <li>
               Paste it into the Address bar on{" "}
-              <Link href="/" className="underline text-[var(--hot-pink)]">
+              <Link href="/" className="underline font-bold">
                 Window
               </Link>{" "}
               — it dresses itself with a photo, name, and price.
@@ -36,7 +36,7 @@ export function HelpPage() {
                   style={{ background: n.color, boxShadow: "inset -1px -1px 0 rgba(0,0,0,.4)" }}
                 />
                 <span>
-                  <Link href={n.href} className="font-bold underline text-[var(--gold-light)]">
+                  <Link href={n.href} className="font-bold underline">
                     {n.label}
                   </Link>
                   {" — "}
@@ -64,7 +64,7 @@ export function HelpPage() {
             <li>Wrong store name? Open <strong>✎ edit</strong> and fix <strong>Store / brand</strong> (we skip junk subdomains like <code>app.</code> on new links).</li>
             <li>Star items (☆) for a shortlist, then use Surprise → Stars only.</li>
             <li>Set a Budget so the totals bar actually means something.</li>
-            <li>Your data lives in a local SQLite file at <code className="text-[var(--lime)]">data/window-shop.db</code>.</li>
+            <li>Your data lives in a local SQLite file at <code className="bg-white px-1 text-black">data/window-shop.db</code>.</li>
           </ul>
         </Panel>
       </div>

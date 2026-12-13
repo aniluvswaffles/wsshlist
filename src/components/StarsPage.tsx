@@ -71,12 +71,12 @@ export function StarsPage() {
       <PageHeader title="Stars" subtitle="Your shortlist — star items from the Window with the ☆ button." />
       <section className="flex-1 overflow-auto p-4 md:p-6">
         {!loaded ? (
-          <p className="text-center text-[var(--baby-blue)]">Loading stars…</p>
+          <p className="text-center">Loading stars…</p>
         ) : items.length === 0 ? (
           <div className="text-center py-12">
-            <p className="text-[22px] text-[var(--cream)]">No stars yet.</p>
-            <p className="mt-2 text-[18px] text-[var(--baby-blue)]">
-              Open the <Link href="/" className="underline text-[var(--hot-pink)]">Window</Link> and tap ☆ on anything you
+            <p className="text-[22px]">No stars yet.</p>
+            <p className="mt-2 text-[18px]">
+              Open the <Link href="/" className="underline font-bold">Window</Link> and tap ☆ on anything you
               really want.
             </p>
           </div>

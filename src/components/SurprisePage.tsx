@@ -51,9 +51,9 @@ export function SurprisePage() {
         </div>
 
         {error && (
-          <p className="text-[18px] text-[var(--lime)]">
+          <p className="text-[18px]">
             {error}{" "}
-            <Link href="/" className="underline text-[var(--hot-pink)]">
+            <Link href="/" className="underline font-bold">
               Go to Window
             </Link>
           </p>
@@ -79,7 +79,7 @@ export function SurprisePage() {
         )}
 
         {!item && !error && (
-          <p className="text-[18px] text-[var(--baby-blue)] max-w-md text-center">
+          <p className="text-[18px] max-w-md text-center">
             Hit the button and we&apos;ll pull a random item from your wishlist. Perfect for “what should I buy this
             paycheck?”
           </p>

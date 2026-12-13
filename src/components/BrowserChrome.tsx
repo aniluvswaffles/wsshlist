@@ -69,7 +69,9 @@ export function BrowserChrome({ children, status }: { children: ReactNode; statu
         </span>
       </nav>
 
-      <div className="flex-1 bg-[var(--surface)] relative overflow-hidden flex flex-col min-h-0">{children}</div>
+      <div className="flex-1 bg-[var(--surface)] text-[var(--surface-text)] relative overflow-hidden flex flex-col min-h-0">
+        {children}
+      </div>
 
       <div className="flex gap-1 bg-[var(--win-gray)] p-[2px] text-[16px]">
         <div className="status-cell flex-1 px-2 py-[1px] truncate">{statusText}</div>

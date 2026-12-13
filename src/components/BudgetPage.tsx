@@ -54,7 +54,7 @@ export function BudgetPage() {
   }
 
   if (!data) {
-    return <p className="p-6 text-center text-[var(--baby-blue)]">Loading budget…</p>;
+    return <p className="p-6 text-center text-[var(--surface-text)]">Loading budget…</p>;
   }
 
   const primaryCurrency = Object.keys(data.totals)[0] ?? "USD";

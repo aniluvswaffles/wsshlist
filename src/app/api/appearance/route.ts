@@ -30,7 +30,7 @@ export async function PUT(request: Request) {
   const incoming = body as Partial<Appearance>;
   const current = parseAppearance(getSetting(KEY));
   const presetId = typeof incoming.presetId === "string" ? incoming.presetId.slice(0, 32) : current.presetId;
-  const display = (["window", "museum", "bakery", "alt", "minimal"] as const).includes(incoming.display as DisplayMode)
+  const display = (["window", "garage", "museum", "bakery", "vinyl", "alt", "minimal"] as const).includes(incoming.display as DisplayMode)
     ? (incoming.display as DisplayMode)
     : current.display;
 

@@ -86,9 +86,9 @@ export function StoresPage() {
 
       <div className="flex-1 overflow-auto p-4 md:p-6">
         {!loaded ? (
-          <p className="text-center text-[var(--baby-blue)]">Loading stores…</p>
+          <p className="text-center">Loading stores…</p>
         ) : stores.length === 0 ? (
-          <p className="text-center text-[var(--baby-blue)]">No stores yet — paste a homepage link above.</p>
+          <p className="text-center">No stores yet — paste a homepage link above.</p>
         ) : (
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
             {stores.map((store) => (

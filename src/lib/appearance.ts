@@ -1,6 +1,6 @@
 /** Saved look: preset palette + how wishlist cards are styled. */
 
-export type DisplayMode = "window" | "museum" | "bakery" | "alt" | "minimal";
+export type DisplayMode = "window" | "garage" | "museum" | "bakery" | "vinyl" | "alt" | "minimal";
 
 export type AppearanceColors = {
   desk: string;
@@ -55,6 +55,22 @@ export const APPEARANCE_PRESETS: AppearancePreset[] = [
     },
   },
   {
+    id: "garage",
+    label: "Garage",
+    blurb: "Chrome, racing red, and a showroom-ready automotive display.",
+    display: "garage",
+    swatch: ["#171c22", "#b21f2d", "#aebac4", "#e7c96a"],
+    colors: {
+      desk: "#303943",
+      desk2: "#171c22",
+      surface: "#202830",
+      accent: "#d43b43",
+      accent2: "#aebac4",
+      gold: "#d9b85f",
+      welcome: "#602027",
+    },
+  },
+  {
     id: "coquette",
     label: "Coquette",
     blurb: "Pastel bakery case — ribbons, blush, and frosting.",
@@ -68,6 +84,22 @@ export const APPEARANCE_PRESETS: AppearancePreset[] = [
       accent2: "#ffc8e0",
       gold: "#ffb8d4",
       welcome: "#9d3d6a",
+    },
+  },
+  {
+    id: "vinyls",
+    label: "Vinyls",
+    blurb: "Warm record-shop wood, crate labels, and album sleeves.",
+    display: "vinyl",
+    swatch: ["#38271e", "#8d452f", "#e7c88e", "#32231e"],
+    colors: {
+      desk: "#5b3828",
+      desk2: "#38271e",
+      surface: "#241a17",
+      accent: "#b3543b",
+      accent2: "#e7c88e",
+      gold: "#d5a856",
+      welcome: "#5c3025",
     },
   },
   {
@@ -149,7 +181,7 @@ export function parseAppearance(raw: string | null): Appearance {
         if (typeof v === "string" && /^#[0-9a-f]{3,8}$/i.test(v)) colors[k] = v;
       }
     }
-    const display = (["window", "museum", "bakery", "alt", "minimal"] as const).includes(j.display as DisplayMode)
+    const display = (["window", "garage", "museum", "bakery", "vinyl", "alt", "minimal"] as const).includes(j.display as DisplayMode)
       ? (j.display as DisplayMode)
       : base.display;
     return { presetId, display, colors };
@@ -162,6 +194,17 @@ export function serializeAppearance(a: Appearance): string {
   return JSON.stringify(a);
 }
 
+function readableTextColor(surface: string): "#111" | "#fff" {
+  const hex = surface.slice(1);
+  const value = hex.length === 3 ? [...hex].map((c) => c + c).join("") : hex;
+  if (!/^[\da-f]{6}$/i.test(value)) return "#fff";
+  const channels = [0, 2, 4].map((i) => parseInt(value.slice(i, i + 2), 16) / 255);
+  const luminance = channels
+    .map((channel) => (channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4))
+    .reduce((sum, channel, i) => sum + channel * [0.2126, 0.7152, 0.0722][i]!, 0);
+  return luminance > 0.179 ? "#111" : "#fff";
+}
+
 /** Push theme tokens onto `<html>` for CSS to consume. */
 export function applyAppearanceToDocument(a: Appearance): void {
   if (typeof document === "undefined") return;
@@ -172,6 +215,7 @@ export function applyAppearanceToDocument(a: Appearance): void {
   root.style.setProperty("--desk", c.desk);
   root.style.setProperty("--desk-2", c.desk2);
   root.style.setProperty("--surface", c.surface);
+  root.style.setProperty("--surface-text", readableTextColor(c.surface));
   root.style.setProperty("--hot-pink", c.accent);
   root.style.setProperty("--accent", c.accent);
   root.style.setProperty("--baby-blue", c.accent2);
