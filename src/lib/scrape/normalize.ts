@@ -48,10 +48,42 @@ export function normalizeUrl(input: string): URL {
   return url;
 }
 
+const JUNK_SUBDOMAINS = /^(www|m|mobile|shop|us|uk|en|app|api|store|stores|cdn|my|account)$/i;
+
+/** Turn a hostname slug into a readable label when we have no curated name. */
+function prettySlug(slug: string): string {
+  const lower = slug.toLowerCase();
+  const curated: Record<string, string> = {
+    houseofcb: "House of CB",
+  };
+  if (curated[lower]) return curated[lower];
+  const spaced = lower
+    .replace(/houseofcb/i, "house of cb")
+    .replace(/([a-z])([0-9])/g, "$1 $2")
+    .replace(/([0-9])([a-z])/g, "$1 $2");
+  return spaced
+    .split(/[\s._-]+/)
+    .filter(Boolean)
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(" ");
+}
+
+/** Best-effort store label from the URL host (handles app.shop.example.com → example). */
 export function storeName(url: URL): string {
-  const host = url.hostname.replace(/^www\./i, "").replace(/^(m|shop|us|en)\./i, "");
-  const base = host.split(".")[0] ?? host;
+  const parts = url.hostname.toLowerCase().split(".").filter(Boolean);
+  while (parts.length > 2 && JUNK_SUBDOMAINS.test(parts[0]!)) {
+    parts.shift();
+  }
+  if (parts.length >= 3 && parts[parts.length - 2] === "co" && parts[parts.length - 1] === "uk") {
+    parts.pop();
+    parts.pop();
+  } else if (parts.length >= 2) {
+    parts.pop();
+  }
+  const core = parts[parts.length - 1] ?? parts[0] ?? url.hostname;
+  const base = core.replace(/[^a-z0-9]/gi, "");
   const known: Record<string, string> = {
+    houseofcb: "House of CB",
     amazon: "Amazon",
     target: "Target",
     urbanoutfitters: "Urban Outfitters",
@@ -86,5 +118,5 @@ export function storeName(url: URL): string {
     shopcider: "Cider",
     whitefoxboutique: "White Fox",
   };
-  return known[base.toLowerCase()] ?? base.charAt(0).toUpperCase() + base.slice(1);
+  return known[base.toLowerCase()] ?? prettySlug(base);
 }

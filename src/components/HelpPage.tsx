@@ -61,6 +61,7 @@ export function HelpPage() {
         <Panel title="Tips">
           <ul className="list-disc pl-5 space-y-1">
             <li>Double-click a collection tab to rename it.</li>
+            <li>Wrong store name? Open <strong>✎ edit</strong> and fix <strong>Store / brand</strong> (we skip junk subdomains like <code>app.</code> on new links).</li>
             <li>Star items (☆) for a shortlist, then use Surprise → Stars only.</li>
             <li>Set a Budget so the totals bar actually means something.</li>
             <li>Your data lives in a local SQLite file at <code className="text-[var(--lime)]">data/window-shop.db</code>.</li>
@@ -94,6 +95,8 @@ function blurb(label: string): string {
       return "your shortlist of must-haves.";
     case "Surprise":
       return "random pick when you can't decide.";
+    case "Look":
+      return "preset palettes (Y2K, coquette, academia…) and item display styles.";
     case "Export":
       return "copy, CSV, or print your list.";
     case "Help":

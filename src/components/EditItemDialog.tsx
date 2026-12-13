@@ -8,12 +8,19 @@ type Props = {
   item: Item;
   collections: Collection[];
   onClose: () => void;
-  onSave: (patch: { title: string; price: number | null; image_url: string | null; collection_id: number }) => Promise<void>;
+  onSave: (patch: {
+    title: string;
+    store: string;
+    price: number | null;
+    image_url: string | null;
+    collection_id: number;
+  }) => Promise<void>;
 };
 
 /** A Win98 "Properties" dialog for fixing whatever the scraper got wrong. */
 export function EditItemDialog({ item, collections, onClose, onSave }: Props) {
   const [title, setTitle] = useState(item.title);
+  const [store, setStore] = useState(item.store);
   const [price, setPrice] = useState(item.price == null ? "" : (item.price / 100).toFixed(2));
   const [image, setImage] = useState(item.image_url ?? "");
   const [collectionId, setCollectionId] = useState(item.collection_id);
@@ -30,6 +37,7 @@ export function EditItemDialog({ item, collections, onClose, onSave }: Props) {
     const cents = price.trim() === "" ? null : Math.round(Number(price.replace(/[^0-9.]/g, "")) * 100);
     await onSave({
       title: title.trim() || item.title,
+      store: store.trim() || item.store,
       price: cents != null && Number.isFinite(cents) ? cents : null,
       image_url: image.trim() || null,
       collection_id: collectionId,
@@ -54,6 +62,15 @@ export function EditItemDialog({ item, collections, onClose, onSave }: Props) {
             <label className="grid gap-1">
               Name
               <input className="bevel-in px-2 py-1 font-[inherit] outline-none" value={title} onChange={(e) => setTitle(e.target.value)} />
+            </label>
+            <label className="grid gap-1">
+              Store / brand
+              <input
+                className="bevel-in px-2 py-1 font-[inherit] outline-none"
+                value={store}
+                onChange={(e) => setStore(e.target.value)}
+                placeholder="e.g. House of CB"
+              />
             </label>
             <label className="grid gap-1">
               Price ({item.currency})

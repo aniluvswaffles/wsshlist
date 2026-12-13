@@ -52,6 +52,7 @@ export function StarsPage() {
 
   async function saveEdit(patch: {
     title: string;
+    store: string;
     price: number | null;
     image_url: string | null;
     collection_id: number;

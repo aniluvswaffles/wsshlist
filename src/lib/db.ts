@@ -234,12 +234,14 @@ export function insertItem(item: NewItem): Item {
   return getItem(Number(info.lastInsertRowid))!;
 }
 
-export type ItemPatch = Partial<Pick<Item, "title" | "price" | "currency" | "image_url" | "collection_id" | "starred" | "note">>;
+export type ItemPatch = Partial<
+  Pick<Item, "title" | "price" | "currency" | "image_url" | "collection_id" | "starred" | "note" | "store">
+>;
 
 export function updateItem(id: number, patch: ItemPatch): Item | undefined {
   const fields: string[] = [];
   const params: Record<string, unknown> = { id };
-  for (const key of ["title", "price", "currency", "image_url", "collection_id", "starred", "note"] as const) {
+  for (const key of ["title", "price", "currency", "image_url", "collection_id", "starred", "note", "store"] as const) {
     if (patch[key] !== undefined) {
       fields.push(`${key} = @${key}`);
       params[key] = patch[key];

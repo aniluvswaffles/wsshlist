@@ -24,6 +24,8 @@
   --lime: #c6ff5c;
   --cream: #fff8ea;
   --night-2: #0a2a5a;
+  --surface: #0a2a5a;
+  --welcome-text: #003399;
 }
 
 @theme inline {
@@ -272,4 +274,151 @@ body {
 @keyframes sparkle {
   from { transform: translate(-50%, -50%) scale(1) rotate(0); opacity: 1; }
   to { transform: translate(-50%, 10px) scale(0) rotate(180deg); opacity: 0; }
+}
+
+/* ---- Display modes (wishlist cards) ---------------------------------- */
+html[data-display="museum"] .frame {
+  background: linear-gradient(145deg, #8b7355, #5c4033 40%, #3d2817);
+  padding: 10px;
+  border-radius: 2px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+html[data-display="museum"] .frame-inner {
+  background: #f4efe6;
+  border: 1px solid #8b7355;
+  box-shadow: inset 0 0 0 6px #fff, inset 0 0 0 7px #c9b896;
+}
+html[data-display="museum"] .glass {
+  background: #eae4d8;
+}
+html[data-display="museum"] .glass::after {
+  opacity: 0.35;
+}
+html[data-display="museum"] .plaque {
+  background: #fff;
+  color: #2c2419;
+  border: 1px solid #c9b896;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.08);
+  font-family: var(--serif);
+}
+html[data-display="museum"] .price-tag {
+  background: #f4efe6;
+  border: 1px solid #8b7355;
+  clip-path: none;
+  border-radius: 2px;
+  padding-left: 0.75rem;
+}
+html[data-display="museum"] .price-tag::before {
+  display: none;
+}
+
+html[data-display="bakery"] .frame {
+  background: linear-gradient(180deg, #fff5f8, #ffd6e8);
+  padding: 6px;
+  border-radius: 20px;
+  border: 3px dashed #ff9ec8;
+  box-shadow: 0 8px 20px rgba(255, 110, 180, 0.25);
+}
+html[data-display="bakery"] .frame-inner {
+  background: linear-gradient(180deg, #fffafd, #ffe8f2);
+  border: 2px solid #ffc8e0;
+  border-radius: 16px;
+  box-shadow: inset 0 4px 12px rgba(255, 150, 200, 0.15);
+}
+html[data-display="bakery"] .glass {
+  border-radius: 12px;
+  background: radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.7), transparent 60%);
+}
+html[data-display="bakery"] .glass::after {
+  display: none;
+}
+html[data-display="bakery"] .plaque {
+  background: linear-gradient(180deg, #fff, #ffe0ef);
+  color: #7a3d5a;
+  border: 2px solid #ffb8d4;
+  border-radius: 999px;
+  box-shadow: 0 2px 0 #ff9ec8;
+}
+html[data-display="bakery"] .price-tag {
+  background: linear-gradient(180deg, #fff, #ffd6e8);
+  color: #9d3d6a;
+  clip-path: none;
+  border-radius: 8px 8px 8px 2px;
+  border: 2px solid #ff9ec8;
+  transform: rotate(-4deg) !important;
+}
+html[data-display="bakery"] .price-tag::before {
+  display: none;
+}
+
+html[data-display="alt"] .frame {
+  background: #1a1a1a;
+  padding: 4px;
+  border-radius: 0;
+  transform: rotate(-0.8deg);
+  box-shadow: 4px 4px 0 var(--hot-pink);
+}
+html[data-display="alt"] .frame-inner {
+  background: #0d0d0d;
+  border: 2px solid #333;
+  box-shadow: inset 0 0 30px rgba(255, 42, 77, 0.12);
+}
+html[data-display="alt"] .glass::after {
+  display: none;
+}
+html[data-display="alt"] .plaque {
+  background: #111;
+  color: #eee;
+  border: 1px dashed #444;
+  font-family: var(--pixel);
+  text-transform: uppercase;
+}
+html[data-display="alt"] .price-tag {
+  background: var(--hot-pink);
+  color: #fff;
+  clip-path: none;
+  font-family: var(--pixel);
+}
+html[data-display="alt"] .price-tag::before {
+  display: none;
+}
+
+html[data-display="minimal"] .frame {
+  background: #fff;
+  padding: 0;
+  border-radius: 12px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+}
+html[data-display="minimal"] .frame-inner {
+  background: #fff;
+  border: none;
+  box-shadow: none;
+}
+html[data-display="minimal"] .glass::after,
+html[data-display="minimal"] .mannequin-shadow {
+  display: none;
+}
+html[data-display="minimal"] .plaque {
+  background: transparent;
+  color: #222;
+  border: none;
+  box-shadow: none;
+}
+html[data-display="minimal"] .price-tag {
+  background: var(--accent, var(--hot-pink));
+  color: #fff;
+  clip-path: none;
+  border-radius: 6px;
+  padding-left: 0.5rem;
+}
+html[data-display="minimal"] .price-tag::before {
+  display: none;
+}
+
+html[data-theme="alternative"] body {
+  color: #e8e8e8;
+}
+html[data-theme="alternative"] .bevel-out,
+html[data-theme="alternative"] .bevel-in {
+  color: #000;
 }
