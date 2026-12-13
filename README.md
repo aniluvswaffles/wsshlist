@@ -12,11 +12,9 @@ You need a terminal so you can type the commands below. Do this first:
 - **Windows:** press **Windows**, type **PowerShell** or **Command Prompt**, press **Enter**.
 - **In Cursor / VS Code:** **Terminal → New Terminal** (or **Control + \`** / **Control + ~**).
 
-Then `cd` into this project folder (the one that contains `package.json`):
+Open the terminal in this project folder (the one that contains `package.json`). In VS Code or Cursor, **Terminal → New Terminal** usually opens in the project folder automatically.
 
-```bash
-cd path/to/wsshlist
-```
+If you opened the Mac Terminal app separately, type `cd ` (include the space), drag the project folder from Finder into the Terminal window, then press **Return**. You can run `ls` to check that you're in the right folder; it should show `package.json`.
 
 ### Install and start
 
@@ -28,9 +26,8 @@ npm run dev
 
 After Chromium finishes installing, start the app from the **same** terminal:
 
-Now whenever you want to run it, just put these commands in terminal <3
+Whenever you want to run it again, open a terminal in the project folder as described above, then run:
 ```bash
-cd path/to/wsshlist
 npm run dev
 ```
 
