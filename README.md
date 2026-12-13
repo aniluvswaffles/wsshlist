@@ -1,6 +1,6 @@
 # wsshlist
 
-Paste a product link, get a dressed display window: photo, name, store, price, running total. Styled like a department-store holiday window inside a 1999 AOL browser.
+Paste a product link, get a dressed display window: photo, name, store, price, running total. Styled like however YOU choose :))).
 
 ## Run it
 
