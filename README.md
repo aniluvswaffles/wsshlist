@@ -4,13 +4,34 @@ Paste a product link, get a dressed display window: photo, name, store, price, r
 
 ## Run it
 
+### Open a terminal
+
+You need a terminal so you can type the commands below. Do this first:
+
+- **Mac:** press **Command + Space**, type **Terminal**, press **Return**. (Or open **Finder → Applications → Utilities → Terminal**.)
+- **Windows:** press **Windows**, type **PowerShell** or **Command Prompt**, press **Enter**.
+- **In Cursor / VS Code:** **Terminal → New Terminal** (or **Control + \`** / **Control + ~**).
+
+Then `cd` into this project folder (the one that contains `package.json`):
+
+```bash
+cd path/to/wsshlist
+```
+
+### Install and start
+
 ```bash
 npm install
 npx playwright install chromium   # one-time, for stores that block plain fetches
+```
+
+After Chromium finishes installing, start the app from the **same** terminal:
+
+```bash
 npm run dev
 ```
 
-Open http://localhost:3000.
+When it says the server is ready, open **http://localhost:3000** in your browser. Leave the terminal window open while you use the app; press **Control + C** in that terminal to stop it.
 
 ## Toolbar pages
 
